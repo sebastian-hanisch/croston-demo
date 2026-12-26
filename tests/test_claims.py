@@ -79,6 +79,7 @@ def test_alpha_experiment():
     f = {k: v[0] for k, v in r["fixed"].items()}
     assert f[("ses", 0.02)] == pytest.approx(0.756, abs=0.02) and f[("ses", 0.2)] == pytest.approx(0.966, abs=0.03) and f[("ses", 0.3)] == pytest.approx(1.08, abs=0.04) and f[("sba", 0.2)] == pytest.approx(0.786, abs=0.02) and f[("croston", 0.05)] == pytest.approx(0.750, abs=0.02)
     assert (f[("ses", 0.2)] - f[("sba", 0.2)]) / f[("ses", 0.2)] == pytest.approx(0.19, abs=0.03)
+    assert f[("sba", 0.02)] == pytest.approx(0.756, abs=0.02) and f[("croston", 0.02)] == pytest.approx(0.756, abs=0.02) and f[("tsb", 0.02)] == pytest.approx(0.750, abs=0.02)
     assert f[("ses", 0.05)] == pytest.approx(0.789, abs=0.02) and f[("ses", 0.1)] == pytest.approx(0.849, abs=0.025)
     o = {m: v[0] for m, v in r["opt"].items()}
     assert o["ses_opt"] == pytest.approx(0.750, abs=0.015) and o["sba_opt"] == pytest.approx(0.756, abs=0.015) and o["tsb_opt"] == pytest.approx(0.747, abs=0.015) and max(o.values()) - min(o.values()) < 0.02

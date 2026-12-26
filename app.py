@@ -158,7 +158,7 @@ gap_opt = (sm["ses_opt"]["rmsse"] - sm["sba_opt"]["rmsse"]) / sm["ses_opt"]["rms
 if sm["zero"]["mae"] <= min(sm[m]["mae"] for m in sm if m not in ("zero", "oracle")):
     st.warning(f"⚠️ Nach dem **MAE** gewinnt hier die Null-Prognose ({de(sm['zero']['mae'], 2)} Stück): der MAE belohnt, was den Median trifft, und der ist bei sporadischer Nachfrage 0. Ihr RMSSE ({de(sm['zero']['rmsse'], 2)}) und ihre Verzerrung (−100 %) zeigen, dass sie nutzlos ist. Wer sporadische Nachfrage nach dem MAE bewertet, wählt das falsche Verfahren.")
 else:
-    st.info(f"Beste Verfahren nach RMSSE: {SHORT[best]} ({de(sm[best]['rmsse'], 3)}), Orakel {de(sm['oracle']['rmsse'], 3)}. Bei α = {de(settings.alpha, 2)} liegt SBA {pct(gap_fixed, 1)} {'vor' if gap_fixed >= 0 else 'hinter'} der einfachen Glättung; mit je Artikel gewähltem α "
+    st.info(f"Bestes Verfahren nach RMSSE: {SHORT[best]} ({de(sm[best]['rmsse'], 3)}), Orakel {de(sm['oracle']['rmsse'], 3)}. Bei α = {de(settings.alpha, 2)} liegt SBA {pct(gap_fixed, 1)} {'vor' if gap_fixed >= 0 else 'hinter'} der einfachen Glättung; mit je Artikel gewähltem α "
             f"sind es {pct(abs(gap_opt), 1)} {'vor' if gap_opt >= 0 else 'hinter'} ihr. Der Vorsprung der Croston-Familie hängt stark daran, mit welchem α die Glättung verglichen wird (Experiment unten).")
 st.caption(f"{len(a.origins)} Ursprünge im Testjahr, Wiederbeschaffungszeit {h} Tage, {port.n} Artikel. RMSSE: mittlerer quadratischer Fehler je Artikel geteilt durch das Quadrat des Fehlers der Prognose 'die letzte Wiederbeschaffungszeit wiederholt sich' auf den Trainingstagen, gemittelt über die Artikel, Wurzel. "
            "Verzerrung: mittlerer Fehler in Prozent der mittleren Nachfrage.")
